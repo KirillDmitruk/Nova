@@ -12,12 +12,15 @@ class OllamaRequestError(Exception):
 class OllamaProvider:
     model_name: str
     system_prompt: str
+    num_ctx: int | None = None
 
     def ask(self, prompt: str) -> str:
         body = {"model": self.model_name, "stream": False, "messages": [
             {"role": "system", "content": self.system_prompt},
             {"role": "user", "content": prompt},
         ]}
+        if self.num_ctx is not None:
+            body["options"] = {"num_ctx": self.num_ctx}
         request = Request("http://127.0.0.1:11434/api/chat",
                           data=json.dumps(body).encode(),
                           headers={"Content-Type": "application/json"})

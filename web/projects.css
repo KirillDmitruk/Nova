@@ -1049,3 +1049,16 @@
   .projects-workspace .projects-intro {align-items: flex-start; flex-direction: column; gap: 10px}
   .projects-workspace::after {background-size: 100% 1px, 0 0, 0 0, auto}
 }
+
+.projects-workspace .project-analysis {grid-column: 1 / -1}
+.project-analysis .task-heading {flex-wrap: wrap; gap: 10px}
+.project-analysis a {color: var(--signal, #c2ded0)}
+.project-analysis-report {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-left: 2px solid var(--signal, #c2ded0);
+  background: #0b111b;
+  color: #e8e5ee;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

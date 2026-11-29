@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <link rel="stylesheet" href="/static/projects.css?v=archive-sage" />
-  <script defer src="/static/projects.js?v=archive-lab"></script>
+  <link rel="stylesheet" href="/static/projects.css?v=github-review" />
+  <script defer src="/static/projects.js?v=github-review"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#030c13" />
@@ -192,6 +192,16 @@
       </p>
 
       <ul id="project-task-list"></ul>
+    </section>
+
+    <section id="project-analysis" class="project-tasks project-analysis" hidden>
+      <div class="task-heading">
+        <h3>Анализ GitHub</h3>
+        <button id="project-analyze" class="view-button" type="button">Проверить проект</button>
+      </div>
+      <p id="project-analysis-status" role="status">NOVA сверит код и план работ с GitHub.</p>
+      <a id="project-analysis-source" target="_blank" rel="noopener noreferrer" hidden></a>
+      <div id="project-analysis-report" class="project-analysis-report" hidden></div>
     </section>
 
     <footer class="project-detail-footer"><button type="button" class="view-button" id="project-discuss">Обсудить с NOVA</button>

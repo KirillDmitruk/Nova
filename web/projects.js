@@ -328,6 +328,7 @@ carouselResizeObserver.observe(carouselTrack);
   function openProject(project, card) {
     const origin = card.querySelector(".project-card-icon").getBoundingClientRect();
     currentProject = project;
+    reviewPanel.hidden = project.id !== "helmet";
     detail.dataset.project = project.id;
     selectedCard = card;
 
@@ -438,6 +439,39 @@ requestAnimationFrame(() => {
     chip.hidden = true;
     element("message-input").focus();
   };
+  const reviewPanel = element("project-analysis");
+  const reviewButton = element("project-analyze");
+  const reviewStatus = element("project-analysis-status");
+  const reviewSource = element("project-analysis-source");
+  const reviewReport = element("project-analysis-report");
+
+  reviewButton.addEventListener("click", async () => {
+    reviewButton.disabled = true;
+    reviewSource.hidden = true;
+    reviewReport.hidden = true;
+    reviewStatus.textContent = "Читаю снимок GitHub и готовлю отчёт. Первый анализ может занять пару минут…";
+    try {
+      const response = await fetch("/api/projects/helmet/analysis", {method: "POST"});
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Запрос не выполнен.");
+      reviewStatus.textContent = [
+        result.cached ? "Коммит не изменился: показан сохранённый отчёт." : "Новый отчёт готов.",
+        `Прочитано файлов: ${result.files}.`,
+        result.skipped ? `Пропущено файлов: ${result.skipped}.` : "",
+        result.has_readme ? "" : "README в анализе отсутствует.",
+      ].filter(Boolean).join(" ");
+      reviewSource.href = result.url;
+      reviewSource.textContent = `Снимок GitHub · ${result.sha.slice(0, 7)} ↗`;
+      reviewSource.hidden = false;
+      reviewReport.textContent = result.report;
+      reviewReport.hidden = false;
+    } catch (error) {
+      reviewStatus.textContent = "Не удалось завершить анализ: " + error.message;
+    } finally {
+      reviewButton.disabled = false;
+    }
+  });
+
   element("project-discuss").onclick = () => discuss(currentProject);
   function renderSearch() {
     results.replaceChildren();
