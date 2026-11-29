@@ -13,6 +13,7 @@ class OllamaProvider:
     model_name: str
     system_prompt: str
     num_ctx: int | None = None
+    think: bool | None = None
 
     def ask(self, prompt: str) -> str:
         body = {"model": self.model_name, "stream": False, "messages": [
@@ -21,6 +22,8 @@ class OllamaProvider:
         ]}
         if self.num_ctx is not None:
             body["options"] = {"num_ctx": self.num_ctx}
+        if self.think is not None:
+            body["think"] = self.think
         request = Request("http://127.0.0.1:11434/api/chat",
                           data=json.dumps(body).encode(),
                           headers={"Content-Type": "application/json"})

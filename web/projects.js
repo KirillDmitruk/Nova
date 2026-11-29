@@ -445,6 +445,26 @@ requestAnimationFrame(() => {
   const reviewSource = element("project-analysis-source");
   const reviewReport = element("project-analysis-report");
 
+  function printReview(report) {
+    reviewReport.hidden = false;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      reviewReport.textContent = report;
+      return Promise.resolve();
+    }
+    reviewReport.textContent = "";
+    return new Promise(resolve => {
+      const start = performance.now();
+      const duration = Math.max(450, Math.min(3200, report.length * 3));
+      function frame(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        reviewReport.textContent = report.slice(0, Math.floor(progress * report.length));
+        if (progress < 1) requestAnimationFrame(frame);
+        else resolve();
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
   reviewButton.addEventListener("click", async () => {
     reviewButton.disabled = true;
     reviewSource.hidden = true;
@@ -454,17 +474,21 @@ requestAnimationFrame(() => {
       const response = await fetch("/api/projects/helmet/analysis", {method: "POST"});
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Запрос не выполнен.");
-      reviewStatus.textContent = [
-        result.cached ? "Коммит не изменился: показан сохранённый отчёт." : "Новый отчёт готов.",
-        `Прочитано файлов: ${result.files}.`,
+      const status = [
+        result.partial ? "Показаны доступные данные." :
+          result.cached ? "Показан сохранённый отчёт." : "Новый отчёт готов.",
+        result.files ? `Прочитано файлов: ${result.files}.` : "",
         result.skipped ? `Пропущено файлов: ${result.skipped}.` : "",
-        result.has_readme ? "" : "README в анализе отсутствует.",
+        result.files && !result.has_readme ? "README в снимке не прочитан." : "",
       ].filter(Boolean).join(" ");
-      reviewSource.href = result.url;
-      reviewSource.textContent = `Снимок GitHub · ${result.sha.slice(0, 7)} ↗`;
-      reviewSource.hidden = false;
-      reviewReport.textContent = result.report;
-      reviewReport.hidden = false;
+      if (result.url) {
+        reviewSource.href = result.url;
+        reviewSource.textContent = `Снимок GitHub · ${result.sha.slice(0, 7)} ↗`;
+        reviewSource.hidden = false;
+      }
+      reviewStatus.textContent = "Вывожу отчёт…";
+      await printReview(result.report);
+      reviewStatus.textContent = status;
     } catch (error) {
       reviewStatus.textContent = "Не удалось завершить анализ: " + error.message;
     } finally {
