@@ -1094,3 +1094,56 @@
 @media (min-width: 761px) {
   .project-detail .project-art { grid-row: 2 / 4; }
 }
+
+/* Keep the exhibit, title and action together on shorter screens. */
+.projects-workspace:has(.project-carousel:not([hidden])) {
+  padding-block: clamp(12px, 2dvh, 24px) 24px;
+}
+
+.projects-workspace:has(.project-carousel:not([hidden])) .projects-intro {
+  margin-bottom: 6px;
+  padding-block: 0 10px;
+}
+
+.projects-workspace:has(.project-carousel:not([hidden])) .projects-intro h1 {
+  margin-block: 4px;
+  font-size: clamp(26px, 4.6dvh, 48px);
+}
+
+#projects-feedback { margin-block: 6px 0; }
+
+.projects-workspace .project-carousel-controls {
+  margin-block: 4px 0;
+}
+
+#project-catalog {
+  min-height: 0;
+  margin-block: 0;
+  padding-block: 12px 18px;
+  align-items: stretch;
+}
+
+#project-catalog .project-card {
+  min-height: 0;
+  gap: 6px;
+  padding-block: 8px 12px;
+}
+
+#project-catalog .project-card-icon {
+  height: clamp(140px, 30dvh, 280px);
+}
+
+#project-catalog .project-card strong {
+  font-size: clamp(20px, 3dvh, 27px);
+  margin-top: 18px;
+}
+
+#project-catalog .project-card-action {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .projects-workspace:has(.project-carousel:not([hidden])) .projects-intro { gap: 6px; }
+  .projects-workspace:has(.project-carousel:not([hidden])) .source-badge { padding: 2px 8px; }
+}
