@@ -312,7 +312,20 @@ carouselResizeObserver.observe(carouselTrack);
       `${completed} / ${tasks.length} выполнено`;
   }
 
+  function flyFrom(origin, target) {
+    if (!origin?.width || !target || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const end = target.getBoundingClientRect();
+    if (!end.width || !end.height) return;
+    const dx = origin.left + origin.width / 2 - end.left - end.width / 2;
+    const dy = origin.top + origin.height / 2 - end.top - end.height / 2;
+    target.animate([
+      {transform: `translate(${dx}px, ${dy}px) scale(${origin.width/end.width}, ${origin.height/end.height})`},
+      {transform: "none"}
+    ], {duration: 520, easing: "cubic-bezier(.22,.8,.22,1)"});
+  }
+
   function openProject(project, card) {
+    const origin = card.querySelector(".project-card-icon").getBoundingClientRect();
     currentProject = project;
     selectedCard = card;
 
@@ -332,19 +345,20 @@ carouselResizeObserver.observe(carouselTrack);
     feedback.hidden = true;
     detail.hidden = false;
 
-    element("project-name").focus();
+    element("project-name").focus({preventScroll: true});
+    flyFrom(origin, element("project-icon"));
   }
 
   function closeProject() {
+    const origin = element("project-icon").getBoundingClientRect();
     detail.hidden = true;
     carousel.hidden = false;
-
-requestAnimationFrame(() => {
-  centerProject(centeredProjectIndex, false);
-});
     feedback.hidden = false;
-
-    selectedCard?.focus();
+    if (selectedCard) {
+      centerProject(getProjectCards().indexOf(selectedCard), false);
+      selectedCard.focus({preventScroll: true});
+      flyFrom(origin, selectedCard.querySelector(".project-card-icon"));
+    }
   }
 
   async function loadProjects() {
