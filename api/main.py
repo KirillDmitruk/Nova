@@ -5,13 +5,13 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from api.routes.chat import router as chat_router
-from config import validate_config
+from config import validate_web_config
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 WEB_DIR = BASE_DIR / "web"
 
-validate_config()
+validate_web_config()
 
 app = FastAPI(
     title="NOVA API",

@@ -58,7 +58,12 @@
   >
     02 / Проекты
   </button>
+<button type="button" class="view-button" id="quick-open">Найти… Ctrl+K</button>
 </nav>
+<dialog id="quick-dialog" aria-label="Поиск по NOVA">
+<input id="quick-query" type="search" placeholder="Проект или раздел…" aria-label="Поиск" autofocus>
+<div id="quick-results"></div><button id="quick-close" type="button">Закрыть</button>
+</dialog>
   <main class="workspace" id="assistant-view">
     <aside class="rail rail-left" aria-label="Данные системы">
       <div class="rail-heading"><span class="bar"></span> SYSTEM DIAGNOSTICS</div>
@@ -81,7 +86,7 @@
       <div class="chat-messages" id="messages" aria-live="polite" aria-label="Сообщения">
         <div class="message nova-message"><span class="message-author">NOVA <span>· SYSTEM</span></span><div class="message-body">Все системы готовы. Чем могу помочь?</div></div>
       </div>
-      <div class="input-area"><div class="input-label"><span>MESSAGE TRANSMISSION</span><span id="chars-left">0 / 10000</span></div><form id="chat-form"><textarea id="message-input" rows="1" maxlength="10000" placeholder="Введите запрос для NOVA..." aria-label="Сообщение для NOVA" required></textarea><button id="send-button" type="submit" aria-label="Отправить сообщение"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 14-7-4 14-3-7-7-0z"/><path d="m12 12 7-7"/></svg></button></form><div class="input-footer"><span>ENTER TO SEND <span class="bullet">·</span> SHIFT+ENTER FOR NEW LINE</span><span id="request-status">READY</span></div></div>
+      <div class="input-area"><button type="button" class="view-button" id="project-context" hidden></button><div class="input-label"><span>MESSAGE TRANSMISSION</span><span id="chars-left">0 / 10000</span></div><form id="chat-form"><textarea id="message-input" rows="1" maxlength="10000" placeholder="Введите запрос для NOVA..." aria-label="Сообщение для NOVA" required></textarea><button id="send-button" type="submit" aria-label="Отправить сообщение"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 14-7-4 14-3-7-7-0z"/><path d="m12 12 7-7"/></svg></button></form><div class="input-footer"><span>ENTER TO SEND <span class="bullet">·</span> SHIFT+ENTER FOR NEW LINE</span><span id="request-status">READY</span></div></div>
     </aside>
   </main>
   <main
@@ -150,13 +155,13 @@
     hidden
   >
     <div class="project-art" aria-hidden="true">
-      <span class="project-kicker">PROJECT VISUAL</span>
+      <span class="project-kicker">01 / ВИЗУАЛИЗАЦИЯ</span>
       <div id="project-icon" class="project-emblem"></div>
       <span>Визуальный референс · статичное изображение</span>
     </div>
 
     <div class="project-summary">
-      <p class="project-kicker">PROJECT DOSSIER</p>
+      <p class="project-kicker">02 / ДОСЬЕ ПРОЕКТА</p>
 
       <h2 id="project-name" tabindex="-1"></h2>
       <p id="project-description"></p>
@@ -183,13 +188,13 @@
       </div>
 
       <p class="project-note">
-        Предлагаемый план. Данные обновляются вручную в projects.json.
+        План работ по проекту.
       </p>
 
       <ul id="project-task-list"></ul>
     </section>
 
-    <footer class="project-detail-footer">
+    <footer class="project-detail-footer"><button type="button" class="view-button" id="project-discuss">Обсудить с NOVA</button>
       <button
         id="project-back"
         class="header-button"
@@ -198,7 +203,7 @@
         ← К каталогу
       </button>
 
-      <span>Интеграция ROS 2 — следующий этап</span>
+      <span>NOVA / АРХИВ ПРОЕКТОВ</span>
     </footer>
   </article>
 </main>

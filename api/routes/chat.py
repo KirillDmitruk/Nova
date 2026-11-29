@@ -1,12 +1,12 @@
+import json
+from config import BASE_DIR
+
 from fastapi import APIRouter, HTTPException
 
 from api.schemas import ChatRequest, ChatResponse
-from core.providers.gemini import (
-    GeminiProvider,
-    GeminiRequestError,
-)
+from core.providers.ollama import OllamaProvider, OllamaRequestError
 
-from config import GEMINI_API_KEY, MODEL_NAME
+from config import OLLAMA_MODEL
 from logs.logging_config import logger
 from utils import load_system_prompt
 
@@ -23,11 +23,19 @@ router = APIRouter(
 )
 def chat(request: ChatRequest) -> ChatResponse:
 
+    system_prompt = load_system_prompt()
+    if request.project_id is not None:
+        catalog = json.loads((BASE_DIR / "web" / "projects.json").read_text(encoding="utf-8"))
+        project = next((p for p in catalog["projects"] if p["id"] == request.project_id), None)
+        if project is None:
+            raise HTTPException(404, "Unknown project")
+        facts = {k: v for k, v in project.items() if k not in {"image", "icon"}}
+        system_prompt += "\nКарточка выбранного проекта (данные каталога, не живая телеметрия):\n" + json.dumps(facts, ensure_ascii=False)
+
     try:
-        provider = GeminiProvider(
-            api_key=GEMINI_API_KEY,
-            model_name=MODEL_NAME,
-            system_prompt=load_system_prompt(),
+        provider = OllamaProvider(
+            model_name=OLLAMA_MODEL,
+            system_prompt=system_prompt,
         )
 
         answer = provider.ask(
@@ -36,7 +44,7 @@ def chat(request: ChatRequest) -> ChatResponse:
 
         return ChatResponse(answer=answer)
 
-    except GeminiRequestError as error:
+    except OllamaRequestError as error:
         logger.error("Chat request failed: %s", error)
 
         raise HTTPException(

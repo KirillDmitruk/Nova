@@ -889,3 +889,128 @@
     transition: none;
   }
 }
+
+#quick-dialog {width:min(28rem,90vw); color:#c9f4ff; background:#0a1927; border:1px solid #437991; border-radius:12px; padding:1rem}
+#quick-dialog::backdrop {background:#040b14ba}
+#quick-dialog input,#quick-dialog button {box-sizing:border-box;width:100%;padding:.7rem;color:inherit;background:#122c40;border:1px solid #37586c;text-align:left;font:inherit}
+#quick-results {display:grid;gap:.25rem;margin:.6rem 0}
+
+/* A fixed visual bay beside a two-part dossier. */
+@media (min-width: 761px) {
+  .project-detail {grid-template-columns:minmax(0, 1fr) minmax(0, 1.08fr); gap:16px 28px}
+  .project-art {grid-column:1;grid-row:1 / 3;align-self:center}
+  .project-summary,.project-tasks {grid-column:2;align-self:stretch}
+}
+.project-art::before {
+  content:"";position:absolute;inset:8% 3% 12%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(63,172,232,.13),transparent 68%);
+  border-block:1px solid rgba(93,203,248,.17);
+}
+.project-summary,.project-tasks {border-radius:4px 18px 4px 4px}
+@media (prefers-reduced-motion: no-preference) {
+  .project-detail:not([hidden]) .project-summary,
+  .project-detail:not([hidden]) .project-tasks {animation:dossier-enter 380ms 110ms both}
+  .project-detail:not([hidden]) .project-tasks {animation-delay:190ms}
+}
+@keyframes dossier-enter {from {opacity:0;transform:translateX(18px)} to {opacity:1;transform:none}}
+
+/* Archive gallery: horizon, instrument grid and a lit presentation stage. */
+.projects-workspace {
+  --archive-line: #70daf12e;
+  --archive-text: #a9cbd9;
+  border-block: 1px solid var(--archive-line);
+  background:
+    radial-gradient(ellipse at 50% 52%, #12546c60, transparent 55%),
+    radial-gradient(ellipse at 95% 0%, #20294580, transparent 44%),
+    linear-gradient(180deg, #0a1420 0%, #060c16 41%, #0a1927 100%);
+}
+
+.projects-workspace::before {
+  top: 28%;
+  height: 1200px;
+  background-image:
+    linear-gradient(#6cdcf32b 1px, transparent 1px),
+    linear-gradient(90deg, #6cdcf32b 1px, transparent 1px);
+  background-size: 78px 78px;
+  mask-image: radial-gradient(ellipse at 50% 35%, black, transparent 72%);
+}
+
+.projects-workspace::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, #63def34d 48%, transparent)
+      center 32% / 100% 1px no-repeat,
+    radial-gradient(ellipse at center, transparent 43%, #030812b3 100%);
+}
+
+.projects-workspace .projects-intro {
+  padding-block: 14px 20px;
+  border-bottom: 1px solid var(--archive-line);
+}
+
+.projects-workspace .projects-intro h1 {
+  font-size: clamp(28px, 4.2vw, 52px);
+  line-height: 1.12;
+  letter-spacing: .02em;
+  text-wrap: balance;
+}
+
+.projects-workspace .source-badge {
+  background: #0d2230;
+  color: var(--archive-text);
+  border-radius: 3px;
+}
+
+.projects-workspace .project-carousel-controls {
+  width: fit-content;
+  gap: 12px;
+  margin-inline: auto;
+  padding: 5px;
+  border: 1px solid var(--archive-line);
+  border-radius: 32px;
+  background: #081623;
+}
+
+.projects-workspace .carousel-arrow {
+  width: 40px;
+  height: 40px;
+}
+
+.projects-workspace #project-catalog .project-card {
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+.projects-workspace #project-catalog .project-card.is-centered {
+  border-color: var(--archive-line);
+  background:
+    linear-gradient(90deg, transparent, #73deff78, transparent)
+      top center / 75% 1px no-repeat,
+    linear-gradient(180deg, #0b273733, #1235493b 68%, #091724e8);
+}
+
+.projects-workspace .project-card.is-centered .project-card-icon::before {
+  box-shadow: 0 0 14px #70dbff, 0 0 42px #4acbff73, inset 0 0 24px #58caff45;
+}
+
+.projects-workspace .project-summary,
+.projects-workspace .project-tasks {
+  background: linear-gradient(150deg, #112839f5, #081523f5);
+  border-color: var(--archive-line);
+}
+
+.projects-workspace .project-summary {
+  border-left-color: #68d4ee;
+}
+
+@media (max-width: 600px) {
+  .projects-workspace .projects-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
