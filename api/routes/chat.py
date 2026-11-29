@@ -1,12 +1,9 @@
 from fastapi import APIRouter, HTTPException
 
 from api.schemas import ChatRequest, ChatResponse
-from core.providers.gemini import (
-    GeminiProvider,
-    GeminiRequestError,
-)
+from core.providers.ollama import OllamaProvider, OllamaRequestError
 
-from config import GEMINI_API_KEY, MODEL_NAME
+from config import OLLAMA_MODEL
 from logs.logging_config import logger
 from utils import load_system_prompt
 
@@ -24,9 +21,8 @@ router = APIRouter(
 def chat(request: ChatRequest) -> ChatResponse:
 
     try:
-        provider = GeminiProvider(
-            api_key=GEMINI_API_KEY,
-            model_name=MODEL_NAME,
+        provider = OllamaProvider(
+            model_name=OLLAMA_MODEL,
             system_prompt=load_system_prompt(),
         )
 
@@ -36,7 +32,7 @@ def chat(request: ChatRequest) -> ChatResponse:
 
         return ChatResponse(answer=answer)
 
-    except GeminiRequestError as error:
+    except OllamaRequestError as error:
         logger.error("Chat request failed: %s", error)
 
         raise HTTPException(

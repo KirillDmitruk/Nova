@@ -1,0 +1,33 @@
+import json
+from dataclasses import dataclass
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+
+class OllamaRequestError(Exception):
+    pass
+
+
+@dataclass
+class OllamaProvider:
+    model_name: str
+    system_prompt: str
+
+    def ask(self, prompt: str) -> str:
+        body = {"model": self.model_name, "stream": False, "messages": [
+            {"role": "system", "content": self.system_prompt},
+            {"role": "user", "content": prompt},
+        ]}
+        request = Request("http://127.0.0.1:11434/api/chat",
+                          data=json.dumps(body).encode(),
+                          headers={"Content-Type": "application/json"})
+        try:
+            with urlopen(request, timeout=180) as response:
+                answer = json.load(response)["message"]["content"]
+        except HTTPError as exc:
+            raise OllamaRequestError(f"Ollama HTTP {exc.code}; check ollama list") from exc
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise OllamaRequestError(f"Local Ollama request failed: {exc}") from exc
+        if not isinstance(answer, str) or not answer.strip():
+            raise OllamaRequestError("Empty Ollama response")
+        return answer

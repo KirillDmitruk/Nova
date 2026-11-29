@@ -30,3 +30,10 @@ def validate_config() -> None:
     if missing_variables:
         missing = ", ".join(missing_variables)
         raise ValueError(f"Missing required environment variables: {missing}")
+
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "").strip()
+
+
+def validate_web_config() -> None:
+    if not OLLAMA_MODEL:
+        raise ValueError("Set OLLAMA_MODEL in .env (see ollama list)")
