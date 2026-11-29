@@ -144,7 +144,10 @@ def analyze_project(project_id: str) -> dict:
                 ))
             except OllamaRequestError as error:
                 logger.warning("Ollama project analysis failed: %s", error)
-                return fallback("Снимок GitHub получен, но Ollama не завершила анализ. Ниже — данные каталога.")
+                return fallback(
+                    f"Снимок GitHub получен, но Ollama не завершила анализ. Причина: {error}\n"
+                    "Ниже — данные каталога."
+                )
             report = {**metadata, "partial": False, "report": f"{answer}\n\n{summary}"}
             with db:
                 db.execute("INSERT INTO reports VALUES (?, ?)", (key, json.dumps(report)))

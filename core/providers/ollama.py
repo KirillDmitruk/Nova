@@ -31,7 +31,17 @@ class OllamaProvider:
             with urlopen(request, timeout=180) as response:
                 answer = json.load(response)["message"]["content"]
         except HTTPError as exc:
-            raise OllamaRequestError(f"Ollama HTTP {exc.code}; check ollama list") from exc
+            reason = ""
+            try:
+                with exc:
+                    payload = json.loads(exc.read(4096))
+                reason = " ".join(str(payload.get("error", "")).split())[:300]
+            except (OSError, ValueError, AttributeError):
+                pass
+            detail = f": {reason}" if reason else ""
+            raise OllamaRequestError(f"HTTP {exc.code}{detail}") from exc
+        except TimeoutError as exc:
+            raise OllamaRequestError("Ollama не ответила за 180 секунд.") from exc
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise OllamaRequestError(f"Local Ollama request failed: {exc}") from exc
         if not isinstance(answer, str) or not answer.strip():
