@@ -313,6 +313,7 @@ carouselResizeObserver.observe(carouselTrack);
   }
 
   function openProject(project, card) {
+    currentProject = project;
     selectedCard = card;
 
     renderProjectVisual(element("project-icon"), project);
@@ -371,7 +372,9 @@ requestAnimationFrame(() => {
       catalog.replaceChildren();
 
       for (const project of projects) {
-        catalog.append(createCard(project));
+        const card = createCard(project);
+        entries.set(project.id, {project, card});
+        catalog.append(card);
       }
 
       feedback.textContent = projects.length
@@ -379,6 +382,7 @@ requestAnimationFrame(() => {
         : "Проектов пока нет. Добавьте первый в projects.json.";
 
       loaded = true;
+      if (dialog.open) renderSearch();
     } catch (error) {
       console.error("Project catalog loading failed:", error);
 
@@ -399,6 +403,68 @@ requestAnimationFrame(() => {
 });
   }
 
+  let currentProject = null;
+  const entries = new Map();
+  const chip = element("project-context");
+  const dialog = element("quick-dialog");
+  const query = element("quick-query");
+  const results = element("quick-results");
+  function discuss(project) {
+    element("chat-form").dataset.projectId = project.id;
+    chip.textContent = "Контекст: " + project.name + " ×";
+    chip.setAttribute("aria-label", "Снять контекст: " + project.name);
+    chip.hidden = false;
+    switchView("assistant");
+    element("message-input").focus();
+  }
+  chip.onclick = () => {
+    delete element("chat-form").dataset.projectId;
+    chip.hidden = true;
+    element("message-input").focus();
+  };
+  element("project-discuss").onclick = () => discuss(currentProject);
+  function renderSearch() {
+    results.replaceChildren();
+    function action(label, keywords, fn) {
+      if (!(label + " " + keywords).toLowerCase().includes(query.value.trim().toLowerCase())) return;
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = () => { dialog.close(); fn(); };
+      results.append(b);
+    }
+    action("Ассистент", "чат", () => assistantButton.click());
+    action("Проекты", "каталог", () => { projectsButton.click(); if (!detail.hidden) closeProject(); });
+    for (const {project, card} of entries.values()) {
+      const alias = {helmet: "шлем", nova: "нова"}[project.id] || "";
+      action("Открыть " + project.name, alias, () => { switchView("projects"); openProject(project, card); });
+      action("Обсудить " + project.name, alias, () => discuss(project));
+    }
+    if (!results.childElementCount) results.textContent = "Ничего не найдено";
+  }
+  function search() {
+    if (!dialog.open) dialog.showModal();
+    query.value = "";
+    renderSearch();
+    query.focus();
+    if (!loaded && !loading) loadProjects();
+  }
+  element("quick-open").onclick = search;
+  element("quick-close").onclick = () => dialog.close();
+  query.oninput = renderSearch;
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.code === "KeyK") { e.preventDefault(); search(); }
+  });
+  dialog.addEventListener("keydown", e => {
+    const buttons = [...results.querySelectorAll("button")];
+    if (!buttons.length) return;
+    const i = buttons.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      buttons[e.key === "ArrowDown" ? (i+1)%buttons.length : (i <= 0 ? buttons.length-1 : i-1)].focus();
+    } else if (e.key === "Enter" && document.activeElement === query) {
+      e.preventDefault(); buttons[0].click();
+    }
+  });
   assistantButton.addEventListener("click", () => {
     switchView("assistant");
   });

@@ -60,6 +60,7 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const message = input.value.trim();
   if (!message || pending) return;
+  const formProjectId = () => document.getElementById('chat-form').dataset.projectId || null;
   const mySession = sessionId;
   setPending(true);
   setState('thinking');
@@ -72,7 +73,7 @@ form.addEventListener('submit', async (event) => {
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message }),
+      body: JSON.stringify({ message, project_id: formProjectId() }),
       signal: sessionController.signal,
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
