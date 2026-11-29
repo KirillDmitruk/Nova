@@ -242,6 +242,7 @@ carouselResizeObserver.observe(carouselTrack);
 
   const image = document.createElement("img");
   image.className = "project-image";
+  if (project.id === "robo-spider") image.classList.add("project-image-native");
   image.alt = "";
   image.decoding = "async";
 
@@ -325,7 +326,7 @@ carouselResizeObserver.observe(carouselTrack);
     ], {duration: 520, easing: "cubic-bezier(.22,.8,.22,1)"});
   }
 
-  function openProject(project, card) {
+  function openProject(project, card, direction = 0) {
     const origin = card.querySelector(".project-card-icon").getBoundingClientRect();
     currentProject = project;
     reviewPanel.hidden = project.id !== "helmet";
@@ -348,8 +349,31 @@ carouselResizeObserver.observe(carouselTrack);
     feedback.hidden = true;
     detail.hidden = false;
 
+    updateDetailNav();
     element("project-name").focus({preventScroll: true});
-    flyFrom(origin, element("project-icon"));
+    if (direction && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const icon = element("project-icon");
+      icon.getAnimations().forEach(animation => animation.cancel());
+      icon.animate([
+        {opacity: 0, transform: `translateX(${direction * 34}px)`},
+        {opacity: 1, transform: "none"},
+      ], {duration: 300, easing: "ease-out"});
+    } else if (!direction) {
+      flyFrom(origin, element("project-icon"));
+    }
+  }
+
+  function updateDetailNav() {
+    const index = getProjectCards().indexOf(selectedCard);
+    element("detail-prev").disabled = index <= 0;
+    element("detail-next").disabled = index >= entries.size - 1;
+    element("detail-position").textContent = `${index + 1} / ${entries.size}`;
+  }
+
+  function moveDetail(direction) {
+    const index = getProjectCards().indexOf(selectedCard);
+    const next = [...entries.values()][index + direction];
+    if (next) openProject(next.project, next.card, direction);
   }
 
   function closeProject() {
@@ -509,7 +533,7 @@ requestAnimationFrame(() => {
     action("Ассистент", "чат", () => assistantButton.click());
     action("Проекты", "каталог", () => { projectsButton.click(); if (!detail.hidden) closeProject(); });
     for (const {project, card} of entries.values()) {
-      const alias = {helmet: "шлем", nova: "нова"}[project.id] || "";
+      const alias = {helmet: "шлем", nova: "нова", "robo-spider": "паук робопаук робот robo spider"}[project.id] || "";
       action("Открыть " + project.name, alias, () => { switchView("projects"); openProject(project, card); });
       action("Обсудить " + project.name, alias, () => discuss(project));
     }
@@ -547,6 +571,16 @@ requestAnimationFrame(() => {
     switchView("projects");
   });
 
+  element("detail-prev").addEventListener("click", () => moveDetail(-1));
+  element("detail-next").addEventListener("click", () => moveDetail(1));
+  document.addEventListener("keydown", event => {
+    if (detail.hidden || projectsView.hidden || dialog.open || event.altKey ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
+        event.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    moveDetail(event.key === "ArrowLeft" ? -1 : 1);
+  });
   element("project-back").addEventListener("click", closeProject);
   retryButton.addEventListener("click", loadProjects);
 })();

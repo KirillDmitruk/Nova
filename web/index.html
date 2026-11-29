@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <link rel="stylesheet" href="/static/projects.css?v=helmet-ice" />
-  <script defer src="/static/projects.js?v=project-analysis-timeout"></script>
+  <link rel="stylesheet" href="/static/projects.css?v=robo-spider" />
+  <script defer src="/static/projects.js?v=robo-spider"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#030c13" />
@@ -154,6 +154,14 @@
     aria-labelledby="project-name"
     hidden
   >
+    <nav class="project-detail-nav" aria-label="Навигация по проектам">
+      <button id="project-back" class="view-button" type="button">← К каталогу</button>
+      <div class="project-detail-controls">
+        <button id="detail-prev" class="carousel-arrow" type="button" aria-label="Предыдущий проект">←</button>
+        <span id="detail-position" class="project-position" aria-live="polite"></span>
+        <button id="detail-next" class="carousel-arrow" type="button" aria-label="Следующий проект">→</button>
+      </div>
+    </nav>
     <div class="project-art" aria-hidden="true">
       <span class="project-kicker">01 / ВИЗУАЛИЗАЦИЯ</span>
       <div id="project-icon" class="project-emblem"></div>
@@ -205,14 +213,6 @@
     </section>
 
     <footer class="project-detail-footer"><button type="button" class="view-button" id="project-discuss">Обсудить с NOVA</button>
-      <button
-        id="project-back"
-        class="header-button"
-        type="button"
-      >
-        ← К каталогу
-      </button>
-
       <span>NOVA / АРХИВ ПРОЕКТОВ</span>
     </footer>
   </article>

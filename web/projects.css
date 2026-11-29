@@ -1062,3 +1062,35 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.projects-workspace:has(.project-carousel:not([hidden]) .project-card.is-centered[data-project="robo-spider"]),
+.projects-workspace:has(.project-detail:not([hidden])[data-project="robo-spider"]) {
+  --signal: #a2f1dd;
+  --signal-rgb: 103 220 183;
+  --bay-light: #184b46;
+  --ambient: #193544;
+}
+
+.project-detail-nav {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.project-detail-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-detail-controls .project-position { min-width: 54px; }
+.project-detail-nav button:disabled { opacity: .35; cursor: default; }
+
+@media (min-width: 761px) {
+  .project-detail .project-art { grid-row: 2 / 4; }
+}
