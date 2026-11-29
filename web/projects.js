@@ -260,6 +260,7 @@ carouselResizeObserver.observe(carouselTrack);
     const button = document.createElement("button");
     button.type = "button";
     button.className = "project-card";
+    button.dataset.project = project.id;
 
     const icon = document.createElement("span");
     icon.className = "project-card-icon";
@@ -327,6 +328,7 @@ carouselResizeObserver.observe(carouselTrack);
   function openProject(project, card) {
     const origin = card.querySelector(".project-card-icon").getBoundingClientRect();
     currentProject = project;
+    detail.dataset.project = project.id;
     selectedCard = card;
 
     renderProjectVisual(element("project-icon"), project);

@@ -914,25 +914,48 @@
 }
 @keyframes dossier-enter {from {opacity:0;transform:translateX(18px)} to {opacity:1;transform:none}}
 
-/* Archive gallery: horizon, instrument grid and a lit presentation stage. */
+/* Project archive: a graphite console around a lit display chamber. */
 .projects-workspace {
-  --archive-line: #70daf12e;
-  --archive-text: #a9cbd9;
-  border-block: 1px solid var(--archive-line);
+  --signal: #92dacd;
+  --signal-rgb: 89 219 196;
+  --bay-light: #164e48;
+  --ambient: #242044;
+  --panel: #10131c;
+  --hairline: #e2e7ff24;
+  --stage-rail: min(3vw, 42px);
+  padding-inline: max(16px, var(--stage-rail));
   background:
-    radial-gradient(ellipse at 50% 52%, #12546c60, transparent 55%),
-    radial-gradient(ellipse at 95% 0%, #20294580, transparent 44%),
-    linear-gradient(180deg, #0a1420 0%, #060c16 41%, #0a1927 100%);
+    linear-gradient(90deg, #090a0e 0 1.25%, transparent 1.25% 98.75%, #090a0e 98.75%),
+    radial-gradient(ellipse at 50% 49%, var(--bay-light), transparent 53%),
+    radial-gradient(ellipse at 87% 22%, var(--ambient), transparent 52%),
+    linear-gradient(#15151d 0%, #08090e 47%, #121019 100%);
+  border-block: 1px solid var(--hairline);
+}
+
+.projects-workspace:has(.project-carousel:not([hidden]) .project-card.is-centered[data-project="helmet"]),
+.projects-workspace:has(.project-detail:not([hidden])[data-project="helmet"]) {
+  --signal: #ffd194;
+  --signal-rgb: 255 177 96;
+  --bay-light: #63311f;
+  --ambient: #3f2032;
+}
+
+.projects-workspace:has(.project-detail:not([hidden])[data-project="nova"]),
+.projects-workspace:has(.project-carousel:not([hidden]) .project-card.is-centered[data-project="nova"]) {
+  --signal: #d9c8ff;
+  --signal-rgb: 177 142 255;
+  --bay-light: #42316d;
+  --ambient: #123c42;
 }
 
 .projects-workspace::before {
-  top: 28%;
-  height: 1200px;
+  top: 32%;
+  height: 1300px;
   background-image:
-    linear-gradient(#6cdcf32b 1px, transparent 1px),
-    linear-gradient(90deg, #6cdcf32b 1px, transparent 1px);
-  background-size: 78px 78px;
-  mask-image: radial-gradient(ellipse at 50% 35%, black, transparent 72%);
+    linear-gradient(rgb(var(--signal-rgb) / .22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--signal-rgb) / .22) 1px, transparent 1px);
+  background-size: 100px 65px;
+  mask-image: radial-gradient(ellipse at 50% 38%, black 10%, transparent 72%);
 }
 
 .projects-workspace::after {
@@ -942,75 +965,87 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, transparent, #63def34d 48%, transparent)
+    linear-gradient(90deg, transparent, rgb(var(--signal-rgb) / .65), transparent)
       center 32% / 100% 1px no-repeat,
-    radial-gradient(ellipse at center, transparent 43%, #030812b3 100%);
+    repeating-linear-gradient(0deg, #d3dbf615 0 1px, transparent 1px 18px)
+      left var(--stage-rail) center / 8px 65% no-repeat,
+    repeating-linear-gradient(0deg, #d3dbf615 0 1px, transparent 1px 18px)
+      right var(--stage-rail) center / 8px 65% no-repeat,
+    radial-gradient(ellipse at 50% 45%, transparent 36%, #06070bb0 85%);
 }
 
 .projects-workspace .projects-intro {
-  padding-block: 14px 20px;
-  border-bottom: 1px solid var(--archive-line);
+  border-bottom: 1px solid var(--hairline);
+  padding: 10px 0 20px;
 }
 
 .projects-workspace .projects-intro h1 {
-  font-size: clamp(28px, 4.2vw, 52px);
-  line-height: 1.12;
-  letter-spacing: .02em;
-  text-wrap: balance;
+  color: #f3eee8;
+  letter-spacing: -.035em;
+  font-size: clamp(30px, 5vw, 64px);
+  line-height: 1.06;
 }
 
-.projects-workspace .source-badge {
-  background: #0d2230;
-  color: var(--archive-text);
-  border-radius: 3px;
-}
-
+.projects-workspace .project-kicker {color: var(--signal) !important}
+.projects-workspace .source-badge {background: var(--panel); border-color: var(--hairline); color: #cdc5d5}
 .projects-workspace .project-carousel-controls {
   width: fit-content;
-  gap: 12px;
   margin-inline: auto;
-  padding: 5px;
-  border: 1px solid var(--archive-line);
-  border-radius: 32px;
-  background: #081623;
+  gap: 12px;
+  background: #101018e8;
+  border: 1px solid var(--hairline);
+  padding: 4px;
+  border-radius: 5px;
 }
 
 .projects-workspace .carousel-arrow {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
+  border-radius: 3px;
+  color: var(--signal);
+  background: #ffffff08;
+  border-color: transparent;
 }
+.projects-workspace .carousel-arrow:hover:not(:disabled) {background: rgb(var(--signal-rgb) / .18)}
+.projects-workspace .project-position {color: #e8dfe8}
 
-.projects-workspace #project-catalog .project-card {
-  border-radius: 8px;
-  border: 1px solid transparent;
-}
-
-.projects-workspace #project-catalog .project-card.is-centered {
-  border-color: var(--archive-line);
+.projects-workspace .project-card.is-centered {
+  border-color: rgb(var(--signal-rgb) / .4);
+  border-radius: 6px;
   background:
-    linear-gradient(90deg, transparent, #73deff78, transparent)
-      top center / 75% 1px no-repeat,
-    linear-gradient(180deg, #0b273733, #1235493b 68%, #091724e8);
+    linear-gradient(var(--signal), var(--signal)) left top / 28px 2px no-repeat,
+    linear-gradient(var(--signal), var(--signal)) right bottom / 28px 2px no-repeat,
+    radial-gradient(ellipse at 50% 56%, rgb(var(--signal-rgb) / .16), transparent 60%),
+    linear-gradient(180deg, #13121bb3, #15101820 58%, #101018ef 84%);
 }
-
-.projects-workspace .project-card.is-centered .project-card-icon::before {
-  box-shadow: 0 0 14px #70dbff, 0 0 42px #4acbff73, inset 0 0 24px #58caff45;
+.projects-workspace .project-card strong {color: #fff5ed; text-shadow: none}
+.projects-workspace .project-card-action {color: var(--signal); border-color: var(--hairline)}
+.projects-workspace .project-art::after,
+.projects-workspace .project-card-icon::before {
+  border-color: var(--signal);
+  background: radial-gradient(ellipse, rgb(var(--signal-rgb) / .23), transparent 72%);
+  box-shadow: 0 0 24px rgb(var(--signal-rgb) / .48), inset 0 0 22px rgb(var(--signal-rgb) / .22);
 }
-
+.projects-workspace .project-art::before {
+  inset: 7% 4% 12%;
+  border: 1px solid var(--hairline);
+  background:
+    repeating-radial-gradient(circle at center, transparent 0 54px, rgb(var(--signal-rgb) / .13) 55px 56px, transparent 57px 74px),
+    radial-gradient(ellipse, rgb(var(--signal-rgb) / .12), transparent 68%);
+}
 .projects-workspace .project-summary,
 .projects-workspace .project-tasks {
-  background: linear-gradient(150deg, #112839f5, #081523f5);
-  border-color: var(--archive-line);
+  border-color: var(--hairline);
+  background: linear-gradient(145deg, #211d28f7, #11131df7 72%);
 }
-
-.projects-workspace .project-summary {
-  border-left-color: #68d4ee;
-}
+.projects-workspace .project-summary {border-left-color: var(--signal)}
+.projects-workspace .project-summary h2 {color: #fff3e9}
+.projects-workspace .project-facts dt {color: #b7aabb}
+.projects-workspace .project-facts dd {color: #eee7ef}
+.projects-workspace .task-status[data-status="done"] {color: #98e8c6}
+.projects-workspace .task-status[data-status="active"] {color: #ffd194}
 
 @media (max-width: 600px) {
-  .projects-workspace .projects-intro {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .projects-workspace .projects-intro {align-items: flex-start; flex-direction: column; gap: 10px}
+  .projects-workspace::after {background-size: 100% 1px, 0 0, 0 0, auto}
 }
