@@ -242,7 +242,7 @@ carouselResizeObserver.observe(carouselTrack);
 
   const image = document.createElement("img");
   image.className = "project-image";
-  if (project.id === "robo-spider") image.classList.add("project-image-native");
+  if (["robo-spider", "helmet"].includes(project.id)) image.classList.add("project-image-native");
   image.alt = "";
   image.decoding = "async";
 
