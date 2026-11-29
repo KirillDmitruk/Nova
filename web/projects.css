@@ -942,10 +942,10 @@
 
 .projects-workspace:has(.project-detail:not([hidden])[data-project="nova"]),
 .projects-workspace:has(.project-carousel:not([hidden]) .project-card.is-centered[data-project="nova"]) {
-  --signal: #d9c8ff;
-  --signal-rgb: 177 142 255;
-  --bay-light: #42316d;
-  --ambient: #123c42;
+  --signal: #e3ccff;
+  --signal-rgb: 191 145 255;
+  --bay-light: #57378b;
+  --ambient: #292545;
 }
 
 .projects-workspace::before {
