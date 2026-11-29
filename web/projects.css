@@ -934,10 +934,10 @@
 
 .projects-workspace:has(.project-carousel:not([hidden]) .project-card.is-centered[data-project="helmet"]),
 .projects-workspace:has(.project-detail:not([hidden])[data-project="helmet"]) {
-  --signal: #c2ded0;
-  --signal-rgb: 151 198 175;
-  --bay-light: #29453b;
-  --ambient: #263037;
+  --signal: #a3edff;
+  --signal-rgb: 88 207 255;
+  --bay-light: #123c61;
+  --ambient: #17294b;
 }
 
 .projects-workspace:has(.project-detail:not([hidden])[data-project="nova"]),
