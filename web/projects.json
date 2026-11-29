@@ -33,7 +33,7 @@
   "id": "nova",
   "name": "NOVA",
   "icon": "N",
-  "image": "/static/assets/projects/nova.png",
+  "image": "/static/assets/projects/nova-core.webp",
   "description": "Персональный AI-ассистент с веб-интерфейсом и рабочим пространством проектов. Развивается в сторону памяти, инструментов и интеграции с устройствами.",
   "stage": "Разработка версии 0.2",
   "device_status": "Программный проект. Мониторинг сервиса не подключён.",
