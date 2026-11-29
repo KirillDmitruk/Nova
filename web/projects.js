@@ -469,7 +469,7 @@ requestAnimationFrame(() => {
     reviewButton.disabled = true;
     reviewSource.hidden = true;
     reviewReport.hidden = true;
-    reviewStatus.textContent = "Читаю снимок GitHub и готовлю отчёт. Первый анализ может занять пару минут…";
+    reviewStatus.textContent = "Читаю снимок GitHub и готовлю отчёт. Первый анализ может занять несколько минут…";
     try {
       const response = await fetch("/api/projects/helmet/analysis", {method: "POST"});
       const result = await response.json();

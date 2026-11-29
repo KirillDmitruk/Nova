@@ -14,21 +14,28 @@ class OllamaProvider:
     system_prompt: str
     num_ctx: int | None = None
     think: bool | None = None
+    num_predict: int | None = None
+    timeout: int = 180
 
     def ask(self, prompt: str) -> str:
         body = {"model": self.model_name, "stream": False, "messages": [
             {"role": "system", "content": self.system_prompt},
             {"role": "user", "content": prompt},
         ]}
-        if self.num_ctx is not None:
-            body["options"] = {"num_ctx": self.num_ctx}
+        options = {
+            key: value
+            for key, value in {"num_ctx": self.num_ctx, "num_predict": self.num_predict}.items()
+            if value is not None
+        }
+        if options:
+            body["options"] = options
         if self.think is not None:
             body["think"] = self.think
         request = Request("http://127.0.0.1:11434/api/chat",
                           data=json.dumps(body).encode(),
                           headers={"Content-Type": "application/json"})
         try:
-            with urlopen(request, timeout=180) as response:
+            with urlopen(request, timeout=self.timeout) as response:
                 answer = json.load(response)["message"]["content"]
         except HTTPError as exc:
             reason = ""
@@ -41,7 +48,7 @@ class OllamaProvider:
             detail = f": {reason}" if reason else ""
             raise OllamaRequestError(f"HTTP {exc.code}{detail}") from exc
         except TimeoutError as exc:
-            raise OllamaRequestError("Ollama не ответила за 180 секунд.") from exc
+            raise OllamaRequestError(f"Ollama не ответила за {self.timeout} секунд.") from exc
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise OllamaRequestError(f"Local Ollama request failed: {exc}") from exc
         if not isinstance(answer, str) or not answer.strip():
